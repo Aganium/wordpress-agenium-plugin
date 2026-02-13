@@ -1,0 +1,89 @@
+# Copyright (C) 2026 Agenium
+# This file is distributed under the MIT license.
+msgid ""
+msgstr ""
+"Project-Id-Version: Agenium Agent 1.0.0\n"
+"Report-Msgid-Bugs-To: https://agenium.net\n"
+"POT-Creation-Date: 2026-02-13 12:00+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+
+#: agenium-agent.php
+msgid "Type a message…"
+msgstr ""
+
+#: agenium-agent.php
+msgid "Missing agent attribute."
+msgstr ""
+
+#: agenium-agent.php
+msgid "Send"
+msgstr ""
+
+#: agenium-agent.php
+msgid "Agenium Agent Status"
+msgstr ""
+
+#: includes/class-settings.php
+msgid "Agenium Agent"
+msgstr ""
+
+#: includes/class-settings.php
+msgid "API key must match dom_<64 hex chars>."
+msgstr ""
+
+#: includes/class-message-handler.php
+msgid "Message received. No handler configured."
+msgstr ""
+
+#: includes/class-resolver.php
+msgid "Agent has no message endpoint."
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Agenium Agent Settings"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "API Key"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Agent Name"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Capabilities"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Re-register with DNS"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Registration successful!"
+msgstr ""
+
+#: admin/settings-page.php
+msgid "Registration failed. Check your API key."
+msgstr ""
+
+#: admin/dashboard-widget.php
+msgid "Status:"
+msgstr ""
+
+#: admin/dashboard-widget.php
+msgid "Registered"
+msgstr ""
+
+#: admin/dashboard-widget.php
+msgid "Not registered"
+msgstr ""
+
+#: admin/dashboard-widget.php
+msgid "Settings"
+msgstr ""
