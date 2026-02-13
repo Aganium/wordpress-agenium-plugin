@@ -39,7 +39,7 @@ class Agenium_Integration_ACF extends Agenium_Integration_Base {
 			'args'                => [
 				'post_id'    => [ 'required' => true, 'type' => 'integer' ],
 				'field_name' => [ 'required' => true, 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ],
-				'value'      => [ 'required' => true ],
+				'value'      => [ 'required' => true, 'sanitize_callback' => 'sanitize_text_field' ],
 			],
 		] );
 	}

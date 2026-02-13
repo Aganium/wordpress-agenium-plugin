@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/bug-reporter.php';
+
 class Agenium_Resolver {
 
 	/**
@@ -25,6 +27,7 @@ class Agenium_Resolver {
 		] );
 
 		if ( is_wp_error( $response ) ) {
+			agenium_report_bug('medium', 'connection', 'RESOLVE_TRANSPORT_FAIL', $response->get_error_message(), array('domain' => $name));
 			return $response;
 		}
 
@@ -36,6 +39,7 @@ class Agenium_Resolver {
 			return $body;
 		}
 
+		agenium_report_bug('medium', 'dns', 'RESOLVE_FAIL', $body['error'] ?? "HTTP $code", array('domain' => $name));
 		return new WP_Error( 'resolve_failed', $body['error'] ?? "HTTP $code" );
 	}
 

@@ -20,7 +20,7 @@ define( 'AGENIUM_AGENT_VERSION', '1.0.0' );
 define( 'AGENIUM_AGENT_FILE', __FILE__ );
 define( 'AGENIUM_AGENT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AGENIUM_AGENT_URL', plugin_dir_url( __FILE__ ) );
-define( 'AGENIUM_DNS_SERVER', 'http://185.204.169.26:3000' );
+define( 'AGENIUM_DNS_SERVER', 'https://dns.agenium.net' );
 
 // Autoload classes.
 require_once AGENIUM_AGENT_DIR . 'includes/class-settings.php';

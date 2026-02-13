@@ -48,7 +48,7 @@ class Agenium_Integration_Community extends Agenium_Integration_Base {
 				'forum_id' => [ 'type' => 'integer' ],
 				'topic_id' => [ 'type' => 'integer' ],
 				'title'    => [ 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ],
-				'content'  => [ 'required' => true, 'type' => 'string' ],
+				'content'  => [ 'required' => true, 'type' => 'string', 'sanitize_callback' => 'wp_kses_post' ],
 			],
 		] );
 
@@ -70,7 +70,7 @@ class Agenium_Integration_Community extends Agenium_Integration_Base {
 			'permission_callback' => [ $this, 'permission_callback' ],
 			'args'                => [
 				'user_id' => [ 'required' => true, 'type' => 'integer' ],
-				'content' => [ 'required' => true, 'type' => 'string' ],
+				'content' => [ 'required' => true, 'type' => 'string', 'sanitize_callback' => 'wp_kses_post' ],
 			],
 		] );
 	}

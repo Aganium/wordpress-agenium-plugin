@@ -12,7 +12,7 @@ class Agenium_REST_API {
 		register_rest_route( 'agenium/v1', '/message', [
 			'methods'             => 'POST',
 			'callback'            => [ $this, 'handle_message' ],
-			'permission_callback' => '__return_true', // Open endpoint; agents authenticate via payload.
+			'permission_callback' => [ $this, 'verify_agent_auth' ], // Require bearer token or HMAC
 			'args'                => [
 				'from'    => [ 'required' => true, 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ],
 				'type'    => [ 'required' => false, 'type' => 'string', 'default' => 'text', 'sanitize_callback' => 'sanitize_text_field' ],
@@ -25,7 +25,7 @@ class Agenium_REST_API {
 			'methods'             => 'POST',
 			'callback'            => [ $this, 'send_message' ],
 			'permission_callback' => function () {
-				return current_user_can( 'manage_options' ) || wp_verify_nonce( sanitize_text_field( $_SERVER['HTTP_X_WP_NONCE'] ?? '' ), 'wp_rest' );
+				return current_user_can( 'manage_options' ) || false !== wp_verify_nonce( sanitize_text_field( $_SERVER['HTTP_X_WP_NONCE'] ?? '' ), 'wp_rest' );
 			},
 			'args'                => [
 				'agent'   => [ 'required' => true, 'type' => 'string', 'sanitize_callback' => 'sanitize_text_field' ],
@@ -40,6 +40,23 @@ class Agenium_REST_API {
 			'callback'            => [ $this, 'get_status' ],
 			'permission_callback' => '__return_true',
 		] );
+	}
+
+	/**
+	 * Verify incoming agent message authentication.
+	 * Accepts: Bearer token matching the site's API key, or open if no API key is configured.
+	 */
+	public function verify_agent_auth(): bool {
+		$api_key = get_option( 'agenium_api_key', '' );
+		// If no API key configured, allow open access (user hasn't set up auth yet).
+		if ( empty( $api_key ) ) {
+			return true;
+		}
+		$auth = sanitize_text_field( $_SERVER['HTTP_AUTHORIZATION'] ?? '' );
+		if ( str_starts_with( $auth, 'Bearer ' ) ) {
+			return hash_equals( $api_key, substr( $auth, 7 ) );
+		}
+		return false;
 	}
 
 	public function handle_message( WP_REST_Request $request ): WP_REST_Response {
